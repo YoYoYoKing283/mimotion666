@@ -27,16 +27,11 @@ def get_int_value_default(_config: dict, _key, default):
     return int(_config.get(_key))
 
 
-# 获取当前时间对应的最大和最小步数
+# 获取步数范围：直接使用配置里的 MIN_STEP、MAX_STEP，不再按时间打折
 def get_min_max_by_time(hour=None, minute=None):
-    if hour is None:
-        hour = time_bj.hour
-    if minute is None:
-        minute = time_bj.minute
-    time_rate = min((hour * 60 + minute) / (22 * 60), 1)
     min_step = get_int_value_default(config, 'MIN_STEP', 18000)
     max_step = get_int_value_default(config, 'MAX_STEP', 25000)
-    return int(time_rate * min_step), int(time_rate * max_step)
+    return min_step, max_step
 
 
 # 虚拟ip地址
@@ -323,9 +318,7 @@ if __name__ == "__main__":
             "WECOM_SMART_BOT_CHAT_ID": os.environ.get("WECOM_SMART_BOT_CHAT_ID", ""),
             "WECOM_SMART_BOT_CHAT_TYPE": os.environ.get("WECOM_SMART_BOT_CHAT_TYPE", "0"),
             "TELEGRAM_BOT_TOKEN": os.environ.get("TELEGRAM_BOT_TOKEN", ""),
-            "TELEGRAM_CHAT_ID": os.environ.get("TELEGRAM_CHAT_ID", ""),
-            "SLEEP_GAP": os.environ.get("SLEEP_GAP", "5"),
-            "USE_CONCURRENT": os.environ.get("USE_CONCURRENT", "False")
+            "TELEGRAM_CHAT_ID": os.environ.get("TELEGRAM_CHAT_ID", "")
         }
     else:
         print("未配置CONFIG或USER/PWD环境变量，无法执行。请在本地创建.env文件或配置环境变量。")
@@ -341,7 +334,7 @@ if __name__ == "__main__":
         wecom_smart_bot_id=config.get('WECOM_SMART_BOT_ID'),
         wecom_smart_bot_secret=config.get('WECOM_SMART_BOT_SECRET'),
         wecom_smart_bot_chat_id=config.get('WECOM_SMART_BOT_CHAT_ID'),
-        wecom_smart_bot_chat_type=config.get('WECOM_SMART_BOT_CHAT_TYPE'),
+        wecom_smart_bot_chat_type=config.get('WECOM_SMART_BOT_CHAT_TYPE', '0'),
         telegram_bot_token=config.get('TELEGRAM_BOT_TOKEN'),
         telegram_chat_id=config.get('TELEGRAM_CHAT_ID')
     )
